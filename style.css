@@ -1,0 +1,281 @@
+
+Claude terminó la respuesta
+me audas con el codigo de esto Asignación 1 Programación en JavaScript II Docente: Hector Mauricio Muñoz Ordoñez. hmmunoz@parquesoftti.com 1. Utilizando fetch y async/await, realizar las siguientes peticiones simples a la API de Pokémon https://pokeapi.co/docs/v2 a. Obtener detalles de un Pokémon por nombre b. Obtener habilidades de un Pokémon específico c. Obtener información sobre un tipo específico de Pokémon (por ejemplo, agua). d. Obtener una lista de los primeros 50 Pokémon. 2. Implementa una interfaz para buscar y mostrar un Pokémon por su nombre. Nota - Para esta asignación se debe subir el proyecto a la plataforma en un archivo .rar o el link del archivo en GitHub o Drive. F
+
+
+Pensando en implementar peticiones a API Pokémon con fetch/async y crear interfaz de búsqueda
+Pensando en implementar peticiones a API Pokémon con fetch/async y crear interfaz de búsqueda
+Te armo el proyecto completo con los 4 puntos de fetch/async-await y la interfaz de búsqueda. Voy a crear los archivos.
+
+
+Estructuró solución para ejercicios de API Pokémon con JavaScript
+Estructuró solución para ejercicios de API Pokémon con JavaScript
+Ahora lo comprimo en un .rar/.zip listo para subir a la plataforma:
+
+
+Ejecutó un comando, archivo leído
+Ejecutó un comando, archivo leído
+Listo, Luisa. El proyecto cubre los dos puntos de la asignación:
+
+Punto 1 (fetch + async/await):
+
+obtenerDetallesPokemon(nombre) → GET /pokemon/{nombre}
+obtenerHabilidadesPokemon(nombre) → extrae abilities del mismo endpoint
+obtenerInfoTipo(tipo) → GET /type/{tipo} (ej: "water" para agua)
+obtenerPrimeros50Pokemon() → GET /pokemon?limit=50&offset=0
+Cada función usa try/catch para manejar errores (nombre inválido, fallo de red, etc.), que es justo lo que un docente de este nivel suele revisar.
+
+Punto 2 (interfaz de búsqueda):
+
+Un input + botón que llama a buscarYMostrarPokemon(), reutiliza las funciones del punto 1, y pinta una tarjeta con imagen, tipos, altura, peso y habilidades.
+También hay 4 botones de prueba (uno por cada literal del punto 1) que muestran el resultado en una consola visual dentro de la página, además de en la consola del navegador (F12) — así el docente puede verificar cada llamada por separado.
+Para entregar:
+
+Te dejo pokemon-app.zip ya comprimido, listo para subir a la plataforma.
+Si prefieres GitHub, solo sube los 3 archivos (index.html, style.css, script.js) a un repo y comparte el link.
+Para probarlo: simplemente abre index.html en el navegador (no necesita servidor ni instalación, es JS puro con fetch nativo).
+
+¿Quieres que le agregue algo más, como capturas de pantalla explicadas para el informe, o comentarios adicionales en español más detallados para cada línea?
+
+
+Pokemon app
+ZIP 
+
+Index
+Código · HTML 
+
+Script
+JS 
+
+Style
+Código · CSS 
+1785980308897_image.png
+esta parte se puede hacer que se pida el dato tambien no que lo traiga automatico
+
+
+Reformulando botones para solicitar datos interactivamente
+Reformulando botones para solicitar datos interactivamente
+Sí, claro. Le agrego un input a cada botón (a, b, c) para que se pueda escribir el nombre del Pokémon o el tipo, en lugar de que quede fijo en "pikachu", "charizard" o "water". El de "Primeros 50" lo dejo igual porque la asignación pide específicamente esos 50, pero le agrego un input para elegir el offset (desde qué número empezar), así queda más completo.
+
+
+Editó 2 archivos
+Editó 2 archivos
+Ahora actualizo el JavaScript para que cada botón lea el valor del input correspondiente en lugar de usar un dato fijo:
+
+
+Editó 2 archivos
+Editó 2 archivos
+Ahora vuelvo a comprimir el proyecto actualizado:
+
+
+Ejecutó un comando, archivo leído
+Ejecutó un comando, archivo leído
+Listo. Ahora cada botón del Punto 1 tiene su propio input:
+
+a) Detalles: escribes el nombre del Pokémon (trae "pikachu" precargado como ejemplo, pero puedes cambiarlo)
+b) Habilidades: igual, con nombre editable (precargado "charizard")
+c) Info de tipo: escribes el tipo en inglés (precargado "water", pero puedes poner "fire", "grass", etc.)
+d) Primeros 50: agregué un campo de "offset" para elegir desde qué número empezar a listar (por defecto 0), así puedes ver otros 50 pokémon distintos sin tocar el código.
+Todos siguen validando que el campo no esté vacío antes de hacer la petición, y mantienen el manejo de errores con try/catch. El .zip ya está actualizado con estos cambios.
+
+
+Pokemon app
+ZIP 
+
+Index
+Código · HTML 
+
+Script
+JS 
+
+Style
+Código · CSS 
+
+
+
+
+
+Claude es IA y puede cometer errores. Por favor, verifica nuevamente las respuestas.
+Style · CSS
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+ 
+body {
+  margin: 0;
+  background: #f2f4f8;
+  color: #222;
+}
+ 
+header {
+  background: linear-gradient(135deg, #e3350d, #ffcb05);
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+ 
+header h1 {
+  margin: 0 0 5px 0;
+}
+ 
+.docente {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+ 
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+ 
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+ 
+h2 {
+  border-bottom: 3px solid #3b4cca;
+  padding-bottom: 8px;
+  color: #3b4cca;
+}
+ 
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+ 
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+ 
+button {
+  background: #3b4cca;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background 0.2s;
+}
+ 
+button:hover {
+  background: #2a3891;
+}
+ 
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+ 
+.prueba-item {
+  margin-bottom: 15px;
+}
+ 
+.prueba-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #333;
+}
+ 
+.prueba-controles {
+  display: flex;
+  gap: 10px;
+}
+ 
+.prueba-controles input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+ 
+.prueba-controles button {
+  white-space: nowrap;
+}
+ 
+.resultado-card {
+  min-height: 40px;
+}
+ 
+.pokemon-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+ 
+.pokemon-card img {
+  width: 140px;
+  height: 140px;
+}
+ 
+.pokemon-info h3 {
+  margin: 0 0 8px 0;
+  text-transform: capitalize;
+  color: #3b4cca;
+}
+ 
+.pokemon-info p {
+  margin: 4px 0;
+}
+ 
+.tipo-badge {
+  display: inline-block;
+  background: #e3350d;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  margin-right: 5px;
+  text-transform: capitalize;
+}
+ 
+.salida {
+  background: #1e1e2e;
+  color: #a6e22e;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.85em;
+  max-height: 400px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+ 
+.error {
+  color: #e3350d;
+  font-weight: bold;
+}
+ 
+.cargando {
+  color: #888;
+  font-style: italic;
+}
+ 
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.85em;
+}
+ 

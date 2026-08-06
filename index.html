@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asignación 1 - PokéAPI con Fetch y Async/Await</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🔍 Explorador de Pokémon</h1>
+    <p>Asignación 1 - Programación en JavaScript II</p>
+    <p class="docente">Docente: Hector Mauricio Muñoz Ordoñez</p>
+    <p class="docente">Presentado por: Luisa Aldana</p>
+  </header>
+
+  <main>
+
+    <!-- ============================================= -->
+    <!-- PUNTO 2: Interfaz para buscar un Pokémon       -->
+    <!-- ============================================= -->
+    <section id="buscador">
+      <h2>Punto 2: Buscar Pokémon por nombre</h2>
+      <div class="search-box">
+        <input type="text" id="inputNombre" placeholder="Ej: pikachu, charizard, bulbasaur..." />
+        <button id="btnBuscar">Buscar</button>
+      </div>
+
+      <div id="resultado" class="resultado-card"></div>
+    </section>
+
+    <hr />
+
+    <!-- ============================================= -->
+    <!-- PUNTO 1: Botones para probar cada petición     -->
+    <!-- ============================================= -->
+    <section id="pruebas">
+      <h2>Punto 1: Peticiones a la API</h2>
+      <p>Cada botón ejecuta una función distinta (ver script.js). Los resultados se muestran abajo y también en la consola del navegador (F12).</p>
+
+      <div class="prueba-item">
+        <label for="inputDetalles">a) Detalles de un Pokémon:</label>
+        <div class="prueba-controles">
+          <input type="text" id="inputDetalles" placeholder="Ej: pikachu" value="pikachu" />
+          <button id="btnDetalles">Consultar</button>
+        </div>
+      </div>
+
+      <div class="prueba-item">
+        <label for="inputHabilidades">b) Habilidades de un Pokémon:</label>
+        <div class="prueba-controles">
+          <input type="text" id="inputHabilidades" placeholder="Ej: charizard" value="charizard" />
+          <button id="btnHabilidades">Consultar</button>
+        </div>
+      </div>
+
+      <div class="prueba-item">
+        <label for="inputTipo">c) Info de un tipo:</label>
+        <div class="prueba-controles">
+          <input type="text" id="inputTipo" placeholder="Ej: water, fire, grass" value="water" />
+          <button id="btnTipo">Consultar</button>
+        </div>
+      </div>
+
+      <div class="prueba-item">
+        <label for="inputOffset">d) Primeros 50 Pokémon, desde el número:</label>
+        <div class="prueba-controles">
+          <input type="number" id="inputOffset" placeholder="Ej: 0" value="0" min="0" />
+          <button id="btnLista">Consultar</button>
+        </div>
+      </div>
+
+      <div id="salida" class="salida"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Proyecto realizado para ParqueSoft TI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
